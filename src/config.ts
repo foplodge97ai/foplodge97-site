@@ -25,14 +25,14 @@ export const NAV = [
 // Put each PDF in public/forms/ and set file, e.g. '/forms/active-application.pdf'.
 export const FORMS = [
   { group: 'Membership applications', items: [
-    { title: 'Active member application', file: '' },
-    { title: 'Associate member application', file: '' },
-    { title: 'Active retiree application', file: '' } ] },
+    { title: 'Active member application', file: '/forms/active-member-application/' },
+    { title: 'Associate member application', file: '/forms/associate-member-application/' },
+    { title: 'Active retiree application', file: '/forms/active-retiree-application/' } ] },
   { group: 'Membership renewals', items: [
-    { title: 'Active member renewal', file: '' },
-    { title: 'Associate member renewal', file: '' },
-    { title: 'Active retiree renewal', file: '' } ] },
+    { title: 'Active member renewal', file: '/forms/active-member-renewal/' },
+    { title: 'Associate member renewal', file: '/forms/associate-member-renewal/' },
+    { title: 'Active retiree renewal', file: '/forms/active-retiree-renewal/' } ] },
   { group: 'Other forms', items: [
-    { title: 'Hall rental use agreement', file: '' },
-    { title: 'Accidental death insurance enrollment', file: '' } ] },
+    { title: 'Hall rental use agreement', file: '/forms/hall-rental-use-agreement/' },
+    { title: 'Accidental death insurance enrollment', file: '/forms/accidental-death-insurance-enrollment/' } ] },
 ];

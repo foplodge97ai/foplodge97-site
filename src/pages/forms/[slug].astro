@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { FORM_PAGES } from '../../data/forms';
+import { DUES_PAYMENT_URL } from '../../config';
+
+export function getStaticPaths() {
+  return FORM_PAGES.map((form) => ({ params: { slug: form.slug }, props: { form } }));
+}
+const { form } = Astro.props;
+const blank = '<span class="blank" aria-hidden="true"></span>';
+const fill = (h: string) => h.replaceAll('{blank}', blank);
+---
+<Base title={form.title} description={`${form.heading}, Lodge 97. Print and complete.`}>
+  <section class="sec"><div class="wrap">
+    <p class="noprint"><a href="/forms/">&larr; All forms</a></p>
+    <article class="sheet">
+      {form.letterhead !== false && <p class="ltr">FRATERNAL ORDER OF POLICE<br />GERALD R. FORD METRO LODGE NO. 97<br />1753 Alpine Ave NW, Grand Rapids, MI 49504</p>}
+      <h1>{form.heading}</h1>
+      {form.blocks.map((b) => {
+        if (b.t === 'p') return <p set:html={fill(b.h)} />;
+        if (b.t === 'center') return <p class="ctr" set:html={b.h} />;
+        if (b.t === 'hr') return <hr />;
+        if (b.t === 'ol') return <ol>{b.items.map((i) => <li set:html={i} />)}</ol>;
+        if (b.t === 'sig') return <div class="fld"><span>Signature</span><i aria-hidden="true"></i></div>;
+        if (b.t === 'datesig') return <div class="fld"><span>DATE:</span><i aria-hidden="true"></i><span>SIGNATURE:</span><i class="w2" aria-hidden="true"></i></div>;
+        if (b.t === 'sigdate') return <div class="fld"><span>Signature</span><i class="w2" aria-hidden="true"></i><span>Date</span><i aria-hidden="true"></i></div>;
+        return b.labels.map((l) => <div class="fld"><span>{l}</span><i aria-hidden="true"></i></div>);
+      })}
+      {form.rev !== false && <p class="rev">Rev. 11/2026</p>}
+    </article>
+    <p class="noprint">
+      <button type="button" class="btn" id="print">Print this form</button>
+      <a class="btn alt" href={DUES_PAYMENT_URL}>Pay dues online</a>
+    </p>
+  </div></section>
+  <script>
+    document.getElementById('print')?.addEventListener('click', () => window.print());
+  </script>
+</Base>
