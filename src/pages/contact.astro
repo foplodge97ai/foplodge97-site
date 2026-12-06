@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { LODGE } from '../config';
+---
+<Base title="Contact">
+  <section class="sec"><div class="wrap">
+    <h2>Contact</h2>
+    <p>{LODGE.address}</p>
+    <p>Email: <a href={`mailto:${LODGE.email}`}>{LODGE.email}</a></p>
+    {LODGE.phone ? <p>Phone: {LODGE.phone}</p> : <p class="ph">[Phone number to be confirmed.]</p>}
+  </div></section>
+</Base>

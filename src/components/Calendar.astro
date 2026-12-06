@@ -1,0 +1,81 @@
+---
+import { SQUARE_PAYMENT_URL } from '../config';
+---
+<div class="cal" id="cal" data-pay={SQUARE_PAYMENT_URL}>
+  <div class="calhead">
+    <button type="button" id="prev" aria-label="Previous month">&larr; Prev</button>
+    <strong id="mname" class="sans" aria-live="polite"></strong>
+    <button type="button" id="next" aria-label="Next month">Next &rarr;</button>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="pick" id="pick" aria-live="polite">Choose an open date.</p>
+  <p class="legend">Red dates are booked. Grey dates have passed. Public view shows only date, time and "Booked".</p>
+</div>
+<script>
+  // Reads /data/calendar.json: { "bookings": [ { "date": "2027-01-09", "block": "Evening", "label": "Booked" } ] }
+  // "label" may be a public event name when the manager marks one public. Never put renter details in this file.
+  const names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const root = document.getElementById('cal')!;
+  const daysEl = document.getElementById('days')!;
+  const pick = document.getElementById('pick')!;
+  const pay = root.dataset.pay;
+  const booked: Record<string, any[]> = {};
+  const now = new Date();
+  const iso = (yy: number, mm: number, dd: number) =>
+    yy + '-' + String(mm + 1).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
+  const todayIso = iso(now.getFullYear(), now.getMonth(), now.getDate());
+  let y = now.getFullYear(), m = now.getMonth(), chosen = '';
+
+  function choose(date: string) {
+    chosen = date;
+    pick.textContent = 'Selected: ' + date + '. ';
+    if (pay) {
+      const a = document.createElement('a');
+      a.className = 'btn alt'; a.href = pay; a.textContent = 'Continue to payment';
+      pick.appendChild(a);
+    } else {
+      pick.append('Online payment is coming soon.');
+    }
+    draw();
+  }
+
+  function draw() {
+    daysEl.textContent = '';
+    document.getElementById('mname')!.textContent = names[m] + ' ' + y;
+    ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach((n) => {
+      const e = document.createElement('div'); e.className = 'dow'; e.textContent = n; daysEl.appendChild(e);
+    });
+    const first = new Date(y, m, 1).getDay(), count = new Date(y, m + 1, 0).getDate();
+    for (let i = 0; i < first; i++) { const p = document.createElement('div'); p.className = 'd pad'; daysEl.appendChild(p); }
+    for (let d = 1; d <= count; d++) {
+      const date = iso(y, m, d), b = booked[date];
+      let el: HTMLElement;
+      if (b) {
+        el = document.createElement('span'); el.className = 'd b'; el.textContent = String(d);
+        b.forEach((x) => {
+          const s = document.createElement('small');
+          s.textContent = (x.label || 'Booked') + (x.block ? ' (' + x.block + ')' : '');
+          el.appendChild(s);
+        });
+        el.setAttribute('aria-label', names[m] + ' ' + d + ', booked');
+      } else if (date < todayIso) {
+        el = document.createElement('span'); el.className = 'd past'; el.textContent = String(d);
+      } else {
+        el = document.createElement('button'); (el as HTMLButtonElement).type = 'button';
+        el.className = 'd' + (date === chosen ? ' sel' : ''); el.textContent = String(d);
+        el.setAttribute('aria-label', names[m] + ' ' + d + ', open');
+        el.addEventListener('click', () => choose(date));
+      }
+      daysEl.appendChild(el);
+    }
+  }
+
+  document.getElementById('prev')!.addEventListener('click', () => { m--; if (m < 0) { m = 11; y--; } draw(); });
+  document.getElementById('next')!.addEventListener('click', () => { m++; if (m > 11) { m = 0; y++; } draw(); });
+
+  fetch('/data/calendar.json', { cache: 'no-store' })
+    .then((r) => r.json())
+    .then((j) => { (j.bookings || []).forEach((b: any) => { (booked[b.date] = booked[b.date] || []).push(b); }); })
+    .catch(() => { pick.textContent = 'The calendar is unavailable right now. Please contact the lodge.'; })
+    .then(draw);
+</script>

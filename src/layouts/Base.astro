@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import { LODGE, NAV } from '../config';
+const { title = '', description = '' } = Astro.props;
+const path = Astro.url.pathname;
+const pageTitle = title ? `${title} | ${LODGE.short}` : LODGE.name;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description || LODGE.name} />
+  <!-- STAGING: remove the next line when the board approves launch -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/images/logo.jpg" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="bar">
+      <img src="/images/logo.jpg" alt="Fraternal Order of Police star logo" width="64" height="60" />
+      <a class="brand" href="/">Fraternal Order of Police<br />Gerald R. Ford Metro Lodge 97</a>
+      <nav aria-label="Main">
+        {NAV.map((n) => (
+          <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>
+        ))}
+      </nav>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer>
+    <div class="wrap">
+      <p>&copy; {LODGE.name}<br />{LODGE.address} &middot; <a href={`mailto:${LODGE.email}`}>{LODGE.email}</a></p>
+    </div>
+  </footer>
+</body>
+</html>

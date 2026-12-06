@@ -1,0 +1,8 @@
+{
+  "_note": "SAMPLE DATA for staging. Public fields only: date, block, label. Never add renter names, phones, emails or payment details.",
+  "bookings": [
+    { "date": "2027-01-09", "block": "Evening", "label": "Booked" },
+    { "date": "2027-01-16", "block": "All day", "label": "Booked" },
+    { "date": "2027-02-06", "block": "Evening", "label": "Booked" }
+  ]
+}

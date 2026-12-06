@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Calendar from '../components/Calendar.astro';
+---
+<Base title="Hall Rental" description="Rent the Lodge 97 hall. Check open dates and reserve online.">
+  <section class="sec alt"><div class="wrap">
+    <h2>Hall Rental</h2>
+    <p>Pick an open date and pay online to reserve it. A date is yours once your payment goes through.</p>
+    <div class="grid" style="margin-bottom:24px">
+      <div class="card"><h3>Capacity</h3><span class="ph">[To be confirmed]</span></div>
+      <div class="card"><h3>Amenities</h3><span class="ph">[Kitchen, parking, tables, etc.]</span></div>
+      <div class="card"><h3>Rates</h3><span class="ph">[Rates to be confirmed]</span></div>
+      <div class="card"><h3>Payment and cancellation</h3>
+        <p>No deposit. Full payment is due online when you reserve.</p>
+        <p>Cancel at least 48 hours before your rental for a full refund.</p></div>
+    </div>
+    <h3>Availability</h3>
+    <Calendar />
+    <p>Please read the <a href="/forms/">hall rental use agreement</a> before you pay. Questions? <a href="/contact/">Contact the lodge</a>.</p>
+  </div></section>
+</Base>

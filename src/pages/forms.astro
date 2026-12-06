@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { FORMS } from '../config';
+---
+<Base title="Forms">
+  <section class="sec"><div class="wrap">
+    <h2>Forms</h2>
+    <p>Download and print the forms you need.</p>
+    <div class="grid">
+      {FORMS.map((g) => (
+        <div class="card"><h3>{g.group}</h3>
+          <ul>{g.items.map((f) => (
+            <li>{f.file ? <a href={f.file}>{f.title}</a> : <span class="ph">{f.title} (coming soon)</span>}</li>
+          ))}</ul>
+        </div>
+      ))}
+    </div>
+  </div></section>
+</Base>

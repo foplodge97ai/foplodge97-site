@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { DUES_PAYMENT_URL } from '../config';
+---
+<Base title="Membership">
+  <section class="sec alt"><div class="wrap">
+    <h2>Membership</h2>
+    <p>Active and retired law enforcement officers and associate members are welcome.</p>
+    <div class="grid" style="margin:16px 0">
+      <div class="card"><h3>Active member</h3><p>$156 per year</p></div>
+      <div class="card"><h3>Associate member</h3><p>$100 per year</p></div>
+      <div class="card"><h3>Active retiree</h3><p>$50 per year</p></div>
+    </div>
+    <p>Renewals are due before January 1. <span class="ph">[Confirm 2027 dues before launch.]</span></p>
+    <a class="btn" href={DUES_PAYMENT_URL}>Pay dues online</a>
+    <a class="btn alt" href="/forms/">Applications and renewals</a>
+  </div></section>
+</Base>
